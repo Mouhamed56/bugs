@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pricing Card — Avant / Après</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+--bg:#0a0a0a;
+--surface:#111111;
+--border:#222222;
+--text:#f0ede6;
+--muted:#666660;
+--accent:#d4f54e;
+--accent-dk:#a8c83a;
+--danger:#ff4d4d;
+--mono:'DM Mono', monospace;
+--sans:'Syne', sans-serif;
+--radius:12px;
+--ease:cubic-bezier(.22,1,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+font-family:var(--sans);
+background:var(--bg);
+color:var(--text);
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:4rem 2rem 6rem;
+gap:5rem;
+}
+
+.section-header{
+text-align:center;
+width:100%;
+max-width:900px;
+}
+
+.section-header .tag{
+display:inline-block;
+font-family:var(--mono);
+font-size:.68rem;
+letter-spacing:.14em;
+text-transform:uppercase;
+color:var(--muted);
+border:1px solid var(--border);
+padding:.28rem .75rem;
+border-radius:50px;
+margin-bottom:1rem;
+}
+
+.section-header h2{
+font-size:clamp(1.6rem,3vw,2.4rem);
+font-weight:800;
+letter-spacing:-.03em;
+line-height:1.1;
+}
+
+.section-header p{
+color:var(--muted);
+font-size:.9rem;
+margin-top:.6rem;
+font-weight:400;
+}
+
+.bug-log{
+width:100%;
+max-width:900px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:2rem;
+align-items:start;
+}
+
+@media(max-width:640px){
+.bug-log{grid-template-columns:1fr;}
+}
+
+.broken-wrap{
+background:#1a1a1a;
+border:1px solid var(--border);
+border-radius:var(--radius);
+padding:2rem;
+position:relative;
+overflow:hidden;
+}
+
+.broken-wrap::before{
+content:'AVANT — CASSÉ';
+position:absolute;
+top:12px;
+right:12px;
+font-family:var(--mono);
+font-size:.6rem;
+color:var(--danger);
+letter-spacing:.1em;
+}
+
+.broken .pricing-b{
+width:100%;
+background:#fff;
+padding:10px;
+text-align:left;
+}
+
+.broken .title-b{font-size:22px;font-weight:bold;color:#000;}
+.broken .price-b{font-size:18px;color:green;}
+.broken .features-b{list-style:none;padding-left:0;}
+.broken .features-b li{padding:4px;border-bottom:1px solid #eee;color:#000;}
+
+.broken .btn-b{
+background:blue;
+color:white;
+padding:10px 20px;
+border:none;
+margin-top:10px;
+cursor:pointer;
+}
+
+.bugs{
+display:flex;
+flex-direction:column;
+gap:.7rem;
+}
+
+.bug-item{
+display:flex;
+gap:.75rem;
+align-items:flex-start;
+background:#160a0a;
+border:1px solid #3a1515;
+border-radius:8px;
+padding:.75rem 1rem;
+font-size:.82rem;
+line-height:1.5;
+}
+
+.bug-icon{color:var(--danger);font-size:1rem;flex-shrink:0;margin-top:.05rem;}
+
+.bug-text strong{color:var(--text);display:block;font-size:.78rem;}
+.bug-text span{color:var(--muted);font-family:var(--mono);font-size:.72rem;}
+
+.prompt-block{
+width:100%;
+max-width:900px;
+background:#0d1a0d;
+border:1px solid #1e3a1e;
+border-radius:var(--radius);
+padding:1.5rem 1.8rem;
+position:relative;
+}
+
+.prompt-block::before{
+content:'🤖 PROMPT IA UTILISÉ (Cursor / Claude)';
+display:block;
+font-family:var(--mono);
+font-size:.65rem;
+letter-spacing:.12em;
+text-transform:uppercase;
+color:var(--accent);
+margin-bottom:1rem;
+}
+
+.prompt-block p{
+font-family:var(--mono);
+font-size:.82rem;
+color:#b8d890;
+line-height:1.7;
+}
+
+.after-section{
+width:100%;
+max-width:900px;
+}
+
+.cards-grid{
+display:flex;
+gap:1.5rem;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:2.5rem;
+}
+
+.pricing-card{
+--c-accent:var(--accent);
+width:280px;
+flex-shrink:0;
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:var(--radius);
+padding:2rem 1.8rem;
+display:flex;
+flex-direction:column;
+gap:1.4rem;
+position:relative;
+overflow:hidden;
+transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease);
+cursor:pointer;
+}
+
+.pricing-card::before{
+content:'';
+position:absolute;
+inset:0;
+background:radial-gradient(circle at 50% -20%,color-mix(in srgb,var(--c-accent) 12%,transparent),transparent 65%);
+opacity:0;
+transition:opacity .4s var(--ease);
+pointer-events:none;
+}
+
+.pricing-card:hover{
+transform:translateY(-6px);
+border-color:var(--c-accent);
+box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 1px var(--c-accent);
+}
+
+.pricing-card:hover::before{opacity:1;}
+
+.pricing-card.popular{border-color:var(--accent);}
+
+.badge-pop{
+position:absolute;
+top:0;
+right:1.4rem;
+background:var(--accent);
+color:#000;
+font-family:var(--mono);
+font-size:.6rem;
+letter-spacing:.12em;
+text-transform:uppercase;
+padding:.3rem .65rem;
+border-radius:0 0 6px 6px;
+font-weight:600;
+}
+
+.card-plan{
+font-family:var(--mono);
+font-size:.68rem;
+letter-spacing:.14em;
+text-transform:uppercase;
+color:var(--muted);
+}
+
+.card-title{
+font-size:1.4rem;
+font-weight:800;
+letter-spacing:-.03em;
+margin-top:.25rem;
+}
+
+.card-price{
+display:flex;
+align-items:baseline;
+gap:.3rem;
+}
+
+.card-price .amount{
+font-size:2.6rem;
+font-weight:800;
+letter-spacing:-.04em;
+color:var(--c-accent);
+line-height:1;
+}
+
+.card-price .currency{
+font-size:1.2rem;
+font-weight:600;
+color:var(--c-accent);
+align-self:flex-start;
+margin-top:.4rem;
+}
+
+.card-price .period{
+font-size:.8rem;
+color:var(--muted);
+font-family:var(--mono);
+}
+
+.card-divider{
+height:1px;
+background:var(--border);
+margin:-.2rem 0;
+}
+
+.card-features{
+list-style:none;
+display:flex;
+flex-direction:column;
+gap:.6rem;
+}
+
+.card-features li{
+display:flex;
+align-items:center;
+gap:.65rem;
+font-size:.875rem;
+color:var(--text);
+font-weight:400;
+}
+
+.card-features li .check{
+width:18px;
+height:18px;
+border-radius:50%;
+background:color-mix(in srgb,var(--c-accent) 15%,transparent);
+color:var(--c-accent);
+font-size:.65rem;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
+}
+
+.card-features li.dim{color:var(--muted);}
+.card-features li.dim .check{background:#1e1e1e;color:var(--muted);}
+
+.card-btn{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:.5rem;
+padding:.85rem 1.5rem;
+border-radius:8px;
+border:1.5px solid var(--border);
+background:transparent;
+color:var(--text);
+font-family:var(--sans);
+font-size:.82rem;
+font-weight:600;
+letter-spacing:.04em;
+text-transform:uppercase;
+cursor:pointer;
+margin-top:auto;
+transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .2s;
+}
+
+.card-btn:hover{
+background:var(--c-accent);
+color:#000;
+border-color:var(--c-accent);
+transform:scale(1.03);
+}
+
+.card-btn:focus-visible{
+outline:2px solid var(--c-accent);
+outline-offset:3px;
+}
+
+.pricing-card.popular .card-btn{
+background:var(--c-accent);
+color:#000;
+border-color:var(--c-accent);
+}
+
+.pricing-card.popular .card-btn:hover{
+background:var(--accent-dk);
+border-color:var(--accent-dk);
+}
+
+.pricing-card.blue{--c-accent:#4a8ae8;}
+.pricing-card.coral{--c-accent:#e87a4a;}
+
+.changes{
+width:100%;
+max-width:900px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:1rem;
+}
+
+.change-item{
+background:#0d160d;
+border:1px solid #1e3a1e;
+border-radius:8px;
+padding:1rem 1.2rem;
+display:flex;
+gap:.75rem;
+align-items:flex-start;
+}
+
+.change-item .ck{color:var(--accent);font-size:1rem;flex-shrink:0;margin-top:.1rem;}
+.change-item .ct strong{display:block;font-size:.82rem;color:var(--text);}
+.change-item .ct span{font-family:var(--mono);font-size:.72rem;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="section-header">
+<div class="tag">Étape 1</div>
+<h2>Composant brisé — analyse des bugs</h2>
+<p>Voici le code original avec les 5 bogues identifiés par l'IA.</p>
+</div>
+
+<div class="bug-log">
+
+<div class="broken-wrap">
+<div class="broken">
+<div class="pricing-b">
+<h2 class="title-b">Basic Plan</h2>
+<p class="price-b">$9.99 /month</p>
+<ul class="features-b">
+<li>1 GB Storage</li>
+<li>Basic Support</li>
+<li>All Core Features</li>
+</ul>
+<button class="btn-b">Start Trial</button>
+</div>
+</div>
+</div>
+
+<div class="bugs">
+
+<div class="bug-item">
+<div class="bug-icon">✕</div>
+<div class="bug-text">
+<strong>Typo CSS : box-shdow</strong>
+<span>→ Doit être box-shadow. Aucune ombre appliquée.</span>
+</div>
+</div>
+
+<div class="bug-item">
+<div class="bug-icon">✕</div>
+<div class="bug-text">
+<strong>Balise &lt;h2&gt; mal fermée</strong>
+<span>→ &lt;h2 class="title"&gt;Basic Plan&lt;h2&gt; manque le slash /</span>
+</div>
+</div>
+
+<div class="bug-item">
+<div class="bug-icon">✕</div>
+<div class="bug-text">
+<strong>Bouton non accessible</strong>
+<span>→ Pas de type="button", pas d'aria-label, pas de :focus-visible</span>
+</div>
+</div>
+
+<div class="bug-item">
+<div class="bug-icon">✕</div>
+<div class="bug-text">
+<strong>text-align: left non centré</strong>
+<span>→ La carte est décalée, devrait être center pour une carte pricing.</span>
+</div>
+</div>
+
+<div class="bug-item">
+<div class="bug-icon">✕</div>
+<div class="bug-text">
+<strong>Non réutilisable / hardcodé</strong>
+<span>→ Aucune abstraction, données et style mélangés, impossible à dupliquer.</span>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="prompt-block">
+<p>
+"Voici un composant HTML/CSS de carte tarifaire cassé. Identifie tous les bugs (typos CSS, balises mal fermées, problèmes d'accessibilité, mise en page). Corrige-les, puis transforme ce composant en une fonction JS réutilisable createPricingCard(title, plan, price, period, features, ctaLabel, variant) qui génère le HTML dynamiquement. Applique aussi un design moderne sombre avec micro-animations au survol et assure la conformité ARIA."
+</p>
+</div>
+
+<div class="after-section">
+<div class="section-header">
+<div class="tag">Étape 2</div>
+<h2>Composant corrigé & réutilisable</h2>
+<p>Trois instances générées via <code style="color:var(--accent);font-family:var(--mono);font-size:.85em">createPricingCard()</code> — même composant, données différentes.</p>
+</div>
+
+<div class="cards-grid" id="cards-container"></div>
+</div>
+
+<script>
+function createPricingCard({title,plan,price,period,features,cta,variant='',popular=false}){
+
+const card=document.createElement('article');
+
+card.className=`pricing-card ${variant} ${popular?'popular':''}`.trim();
+
+card.setAttribute('aria-label',`Plan ${title} à ${price}${period}`);
+
+card.innerHTML=`
+${popular?'<div class="badge-pop" aria-label="Plan le plus populaire">Populaire</div>':''}
+
+<div>
+<p class="card-plan">${plan}</p>
+<h3 class="card-title">${title}</h3>
+</div>
+
+<div class="card-price" aria-label="Prix : ${price} dollar ${period}">
+<span class="currency">$</span>
+<span class="amount">${price}</span>
+<span class="period">${period}</span>
+</div>
+
+<div class="card-divider" role="separator"></div>
+
+<ul class="card-features">
+${features.map(f=>`
+<li class="${f.included?'':'dim'}">
+<span class="check">${f.included?'✓':'–'}</span>
+${f.label}
+</li>
+`).join('')}
+</ul>
+
+<button class="card-btn" type="button">
+${cta}
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+<path d="M5 12h14M12 5l7 7-7 7"/>
+</svg>
+</button>
+`;
+
+card.querySelector('.card-btn').addEventListener('click',()=>{
+alert(`✅ Plan "${title}" sélectionné !`);
+});
+
+return card;
+}
+
+const plans=[
+{
+title:'Basic',
+plan:'Pour démarrer',
+price:'9.99',
+period:'/mois',
+variant:'blue',
+cta:"Démarrer l'essai",
+features:[
+{label:'1 Go de stockage',included:true},
+{label:'Support basique',included:true},
+{label:'Fonctionnalités core',included:true},
+{label:'API Access',included:false},
+{label:'Support prioritaire',included:false}
+]
+},
+{
+title:'Pro',
+plan:'Le plus choisi',
+price:'24.99',
+period:'/mois',
+variant:'',
+popular:true,
+cta:'Commencer maintenant',
+features:[
+{label:'50 Go de stockage',included:true},
+{label:'Support prioritaire',included:true},
+{label:'Fonctionnalités core',included:true},
+{label:'Accès API complet',included:true},
+{label:'Analyse avancée',included:false}
+]
+},
+{
+title:'Enterprise',
+plan:'Grandes équipes',
+price:'79.99',
+period:'/mois',
+variant:'coral',
+cta:'Contacter les ventes',
+features:[
+{label:'Stockage illimité',included:true},
+{label:'Support dédié 24/7',included:true},
+{label:'Toutes les fonctions',included:true},
+{label:'Accès API illimité',included:true},
+{label:'Tableau de bord custom',included:true}
+]
+}
+];
+
+const container=document.getElementById('cards-container');
+
+plans.forEach((p,i)=>{
+
+const card=createPricingCard(p);
+
+card.style.opacity='0';
+card.style.transform='translateY(24px)';
+card.style.transition=`opacity .6s .${i*15}s ease, transform .6s .${i*15}s cubic-bezier(.22,1,.36,1)`;
+
+container.appendChild(card);
+
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+card.style.opacity='1';
+card.style.transform='translateY(0)';
+}));
+
+});
+</script>
+
+</body>
+</html>
